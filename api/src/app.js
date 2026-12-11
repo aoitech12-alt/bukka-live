@@ -23,6 +23,11 @@ app.use(express.json({ limit: '20kb' }));
 app.use(cookieParser());
 app.use('/api', sameOriginOnly);
 
+// TEMP debug: proxy chain (removed after checking)
+app.get('/api/debug-ip', (req, res) => {
+  res.json({ ip: req.ip, ips: req.ips, xff: req.get('x-forwarded-for') || null, xreal: req.get('x-real-ip') || null, vercel: req.get('x-vercel-forwarded-for') || null, cf: req.get('cf-connecting-ip') || null, trueClient: req.get('true-client-ip') || null, remote: req.socket.remoteAddress });
+});
+
 app.get('/api/health', (req, res) => {
   res.json({ ok: true });
 });
