@@ -66,6 +66,7 @@ export const paystackWebhook = [
       return res.status(401).json({ error: 'Bad signature' });
     }
     const event = JSON.parse(req.body.toString('utf8'));
+    console.log('TEMP webhook received:', event.event, event.data?.reference); // TEMP: remove after the live check
     if (event.event === 'charge.success') {
       await markPaid(event.data.reference, event.data);
     }
